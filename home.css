@@ -1,0 +1,358 @@
+/* =========================
+   HERO SLIDER
+========================= */
+.hero-slider {
+  width: 100%;
+  height: 85vh;
+  overflow: hidden;
+  position: relative;
+  background: #000;
+}
+
+.slides {
+  display: flex;
+  gap: 28px;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.slide {
+  min-width: calc(100% - 28px);
+  height: 100%;
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dark + gradient overlay */
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to top,
+      rgba(0,0,0,0.65),
+      rgba(0,0,0,0.15),
+      rgba(0,0,0,0)
+    );
+  z-index: 1;
+}
+
+/* Hero text */
+.slide-text {
+  position: absolute;
+  bottom: 14%;
+  left: 8%;
+  z-index: 2;
+  color: #fff;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  max-width: 70%;
+  line-height: 1.2;
+}
+
+/* =========================
+   SLIDER DOTS
+========================= */
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 26px 0 60px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(15,31,46,0.25);
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: #3ccfcf;
+  transform: scale(1.2);
+}
+
+/* =========================
+   IMAGE STRIPS (PREMIUM)
+========================= */
+.image-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding: 70px 6%;
+  background: #ffffff;
+}
+
+/* TOP IMAGE STRIP (AFTER HERO) */
+.image-strip:first-of-type {
+  background: linear-gradient(
+    180deg,
+    #f7fbfb,
+    #ffffff
+  );
+}
+
+/* BOTTOM IMAGE STRIP (BEFORE FOOTER) */
+.image-strip:last-of-type {
+  background: linear-gradient(
+    180deg,
+    #ffffff,
+    #f1f6f7
+  );
+}
+
+.image-strip img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 20px;
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+/* HOVER EFFECT (LUXURY) */
+.image-strip img:hover {
+  transform: scale(1.06);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+/* DESKTOP */
+@media (min-width: 768px) {
+  .image-strip {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    padding: 100px 12%;
+  }
+
+  .image-strip img {
+    height: 260px;
+  }
+}
+
+
+/* =========================
+   BRAND MESSAGE BLOCKS
+========================= */
+.brand-message {
+  background: linear-gradient(
+    180deg,
+    #ffffff,
+    #f4f8f8
+  );
+  text-align: center;
+}
+
+.brand-message h2 {
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.brand-message p {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* =========================
+   TRUST BAR
+========================= */
+.trust-bar {
+  background: linear-gradient(
+    135deg,
+    #0f1f2e,
+    #1d3d56
+  );
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  text-align: center;
+  padding: 60px 6%;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* =========================
+   CATEGORIES
+========================= */
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.category {
+  border-radius: 22px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+  transition: transform 0.4s ease;
+}
+
+.category:hover {
+  transform: translateY(-8px);
+}
+
+.category img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.category h3 {
+  padding: 18px;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+/* =========================
+   FEATURED COLLECTION
+========================= */
+.featured {
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff,
+      #edf6f6
+    );
+}
+
+.featured h2 {
+  margin-bottom: 22px;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.featured-grid img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   PRODUCT SECTIONS
+========================= */
+.product-section {
+  background: #ffffff;
+}
+
+.product-section h2 {
+  margin-bottom: 22px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.product-grid img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 22px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.product-grid img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+}
+
+/* =========================
+   NEWSLETTER
+========================= */
+.newsletter {
+  background:
+    linear-gradient(
+      135deg,
+      #3ccfcf,
+      #7fe3e3
+    );
+  text-align: center;
+  color: #003333;
+}
+
+.newsletter h2 {
+  color: #003333;
+  margin-bottom: 12px;
+}
+
+.newsletter p {
+  color: #003333;
+}
+
+/* =========================
+   FINAL CTA
+========================= */
+.final-cta {
+  background:
+    linear-gradient(
+      180deg,
+      #0f1f2e,
+      #1d3d56
+    );
+  text-align: center;
+  color: #ffffff;
+}
+
+.final-cta h2 {
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.final-cta p {
+  color: #cfeff0;
+}
+
+/* =========================
+   DESKTOP VIEW
+========================= */
+@media (min-width: 768px) {
+
+  .hero-slider {
+    height: 95vh;
+  }
+
+  .slide-text {
+    font-size: 54px;
+    max-width: 50%;
+  }
+
+  .categories {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .featured-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .trust-bar {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .image-strip img {
+    height: 240px;
+  }
+}
